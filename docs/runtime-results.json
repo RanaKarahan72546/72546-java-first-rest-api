@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-12-08T14:54:10.364199+01:00",
+  "checks": [
+    {
+      "check": "Postman collection executed with Newman",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "Packaged API: create product",
+      "passed": true,
+      "status": 201,
+      "body": {
+        "id": 2,
+        "name": "Database demo"
+      }
+    },
+    {
+      "check": "Browser: GET product as JSON",
+      "passed": true,
+      "body": {
+        "id": 2,
+        "name": "Database demo"
+      }
+    },
+    {
+      "check": "H2 console: inserted row visible",
+      "passed": true,
+      "console_result": "SELECT ID, NAME FROM PRODUCTS ORDER BY ID;\n\nID\u00a0\u00a0\tNAME\u00a0\u00a0\n2\tDatabase demo\n(1 row, 3 ms)\n\n\n\n"
+    },
+    {
+      "check": "Packaged API: update preserves id",
+      "passed": true,
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "Updated in H2"
+      }
+    },
+    {
+      "check": "H2 console: updated row visible",
+      "passed": true,
+      "console_result": "SELECT ID, NAME FROM PRODUCTS ORDER BY ID;\n\nID\u00a0\u00a0\tNAME\u00a0\u00a0\n2\tUpdated in H2\n(1 row, 1 ms)\n\n\n\n"
+    },
+    {
+      "check": "Packaged API: DELETE returns empty 204",
+      "passed": true,
+      "status": 204,
+      "body": ""
+    },
+    {
+      "check": "H2 console: deleted row absent",
+      "passed": true,
+      "console_result": "SELECT ID, NAME FROM PRODUCTS ORDER BY ID;\n\nID\u00a0\u00a0\tNAME\u00a0\u00a0\n(no rows, 0 ms)\n\n\n\n"
+    },
+    {
+      "check": "Packaged API: GET missing returns 404",
+      "passed": true,
+      "status": 404,
+      "body": {
+        "message": "Product with 2 not found"
+      }
+    },
+    {
+      "check": "Packaged API: PUT missing returns 404",
+      "passed": true,
+      "status": 404,
+      "body": {
+        "message": "Product with 2 not found"
+      }
+    },
+    {
+      "check": "Packaged API: DELETE missing returns 404",
+      "passed": true,
+      "status": 404,
+      "body": {
+        "message": "Product with 2 not found"
+      }
+    },
+    {
+      "check": "Browser: Swagger loads all five operations",
+      "passed": true,
+      "operations": 5
+    },
+    {
+      "check": "Swagger UI: interactive POST returns 201",
+      "passed": true,
+      "status": 201,
+      "body": {
+        "id": 3,
+        "name": "Created through Swagger"
+      }
+    },
+    {
+      "check": "Swagger UI: interactive GET returns saved product",
+      "passed": true,
+      "status": 200,
+      "body": {
+        "id": 3,
+        "name": "Created through Swagger"
+      }
+    }
+  ],
+  "all_passed": true
+}
